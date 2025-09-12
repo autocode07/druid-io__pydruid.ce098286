@@ -329,7 +329,9 @@ class QueryBuilder(object):
         :rtype: Query
         """
         query_type = 'segmentMetadata'
-        valid_parts = ['datasource', 'intervals', 'analysisTypes']
+        valid_parts = [
+            'datasource', 'intervals', 'toInclude', 'merge', 'analysisTypes'
+        ]
         self.validate_query(query_type, valid_parts, args)
         return self.build_query(query_type, args)
 
