@@ -29,11 +29,13 @@ class UnicodeWriter:
         self.encoder = codecs.getincrementalencoder(encoding)()
 
     def __encode(self, data):
-        data = str(data) if isinstance(data, six.integer_types) else data
-        if not six.PY3:
-            data = data.encode('utf-8') if isinstance(data, unicode) else data
-            data = data.decode('utf-8')
-            return self.encoder.encode(data)
+        """TODO: Implement this function"""
+        if data is None:
+            return ''
+        if not isinstance(data, six.string_types):
+            data = six.text_type(data)
+        if isinstance(data, six.text_type):
+            return data.encode('utf-8')
         return data
 
     def writerow(self, row):
