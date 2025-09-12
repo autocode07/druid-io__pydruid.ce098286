@@ -1,0 +1,13 @@
+*.pyc
+.DS_store
+.idea/
+build/
+dist/
+pydruid.egg-info/
+__pycache__
+.cache
+.eggs
+*.egg/
+\#*#
+.#*
+*~
