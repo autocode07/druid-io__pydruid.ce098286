@@ -46,6 +46,7 @@ setup(
     long_description='See https://github.com/druid-io/pydruid for more information.',
     install_requires=install_requires,
     extras_require=extras_require,
+    setup_requires=["pytest-runner"],
     tests_require=['pytest', 'six', 'mock'],
     cmdclass={'test': PyTest},
 )
