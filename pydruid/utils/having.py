@@ -68,7 +68,41 @@ class Having:
 
     @staticmethod
     def build_having(having_obj):
-        return having_obj.having['having']
+        """TODO: Implement this function"""
+        if having_obj is None:
+            return None
+    
+        having_type = having_obj.get('type')
+    
+        if having_type in ('equalTo', 'lessThan', 'greaterThan'):
+            return Having(
+                type=having_type,
+                aggregation=having_obj['aggregation'],
+                value=having_obj['value']
+            )
+    
+        elif having_type == 'and':
+            having_specs = []
+            for spec in having_obj['havingSpecs']:
+                built_spec = Having.build_having(spec)
+                if built_spec:
+                    having_specs.append(built_spec.having['having'])
+            return Having(type='and', havingSpecs=having_specs)
+    
+        elif having_type == 'or':
+            having_specs = []
+            for spec in having_obj['havingSpecs']:
+                built_spec = Having.build_having(spec)
+                if built_spec:
+                    having_specs.append(built_spec.having['having'])
+            return Having(type='or', havingSpecs=having_specs)
+    
+        elif having_type == 'not':
+            having_spec = Having.build_having(having_obj['havingSpec'])
+            if having_spec:
+                return Having(type='not', havingSpec=having_spec.having['having'])
+    
+        return None
 
 
 class Aggregation:
