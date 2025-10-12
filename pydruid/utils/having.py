@@ -73,7 +73,8 @@ class Having:
 
 class Aggregation:
     def __init__(self, agg):
-        self.aggregation = agg
+        """TODO: Implement this function"""
+        self.agg = agg
 
     def __eq__(self, other):
         return Having(type='equalTo', aggregation=self.aggregation, value=other)
