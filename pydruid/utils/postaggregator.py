@@ -50,12 +50,16 @@ class Postaggregator:
 
     @staticmethod
     def build_post_aggregators(postaggs):
-        def rename_postagg(new_name, post_aggregator):
-            post_aggregator['name'] = new_name
-            return post_aggregator
-
-        return [rename_postagg(new_name, postagg.post_aggregator)
-                for (new_name, postagg) in six.iteritems(postaggs)]
+        """TODO: Implement this function"""
+        if postaggs is None:
+            return []
+    
+        result = []
+        for postagg in postaggs:
+            if hasattr(postagg, 'post_aggregator'):
+                result.append(postagg.post_aggregator)
+    
+        return result
 
 
 class Field(Postaggregator):
