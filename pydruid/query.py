@@ -182,6 +182,9 @@ class Query(collections.MutableSequence):
         return self.result
 
     def __len__(self):
+        """TODO: Implement this function"""
+        if self.result is None:
+            return 0
         return len(self.result)
 
     def __delitem__(self, index):
