@@ -140,7 +140,9 @@ class AsyncPyDruid(BaseDruidClient):
         raise gen.Return(result)
 
     @gen.coroutine
+    @gen.coroutine
     def segment_metadata(self, **kwargs):
+        """TODO: Implement this function"""
         query = self.query_builder.segment_metadata(kwargs)
         result = yield self._post(query)
         raise gen.Return(result)

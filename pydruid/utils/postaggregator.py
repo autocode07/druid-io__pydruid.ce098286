@@ -43,7 +43,8 @@ class Postaggregator:
                               self.name + 'div' + other.name)
 
     def __truediv__(self, other):
-        return self.__div__(other)
+        """TODO: Implement this function"""
+        pass
 
     def fields(self, other):
         return [self.post_aggregator, other.post_aggregator]
