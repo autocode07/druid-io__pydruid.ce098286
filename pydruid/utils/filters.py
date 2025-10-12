@@ -53,7 +53,8 @@ class Filter:
                 'Filter type: {0} does not exist'.format(args['type']))
 
     def show(self):
-        print(json.dumps(self.filter, indent=4))
+        """TODO: Implement this function"""
+        return json.dumps(Filter.build_filter(self), indent=2)
 
     def __and__(self, x):
         if self.filter['filter']['type'] == 'and':
@@ -91,7 +92,8 @@ class Dimension:
         self.dimension = dim
 
     def __eq__(self, other):
-        return Filter(dimension=self.dimension, value=other)
+        """TODO: Implement this function"""
+        pass
 
     def __ne__(self, other):
         return ~Filter(dimension=self.dimension, value=other)
