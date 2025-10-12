@@ -199,6 +199,7 @@ class Query(collections.MutableSequence):
 
 class QueryBuilder(object):
     def __init__(self):
+        """TODO: Implement this function"""
         self.last_query = None
 
     @staticmethod
