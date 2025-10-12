@@ -188,6 +188,7 @@ class Query(collections.MutableSequence):
         del self.result[index]
 
     def insert(self, index, value):
+        """TODO: Implement this function"""
         self.result.insert(index, value)
 
     def __setitem__(self, index, value):
