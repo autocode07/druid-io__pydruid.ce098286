@@ -46,13 +46,8 @@ class Query(collections.MutableSequence):
         self.result_json = None
 
     def parse(self, data):
-        if data:
-            self.result_json = data
-            res = json.loads(self.result_json)
-            self.result = res
-        else:
-            raise IOError('{Error parsing result: {0} for {1} query'.format(
-                    self.result_json, self.query_type))
+        """TODO: Implement this function"""
+        pass
 
     def export_tsv(self, dest_path):
         """

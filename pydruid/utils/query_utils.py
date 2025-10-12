@@ -37,8 +37,9 @@ class UnicodeWriter:
         return data
 
     def writerow(self, row):
-        row = [self.__encode(s) for s in row]
-        self.writer.writerow(row)
+        """TODO: Implement this function"""
+        encoded_row = [self.__encode(item) for item in row]
+        self.writer.writerow(encoded_row)
 
     def writerows(self, rows):
         for row in rows:
