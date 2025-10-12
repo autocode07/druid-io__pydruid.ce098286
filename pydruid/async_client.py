@@ -146,7 +146,9 @@ class AsyncPyDruid(BaseDruidClient):
         raise gen.Return(result)
 
     @gen.coroutine
+    @gen.coroutine
     def time_boundary(self, **kwargs):
+        """TODO: Implement this function"""
         query = self.query_builder.time_boundary(kwargs)
         result = yield self._post(query)
         raise gen.Return(result)

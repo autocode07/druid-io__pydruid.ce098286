@@ -88,7 +88,8 @@ class Filter:
 
 class Dimension:
     def __init__(self, dim):
-        self.dimension = dim
+        """TODO: Implement this function"""
+        pass
 
     def __eq__(self, other):
         return Filter(dimension=self.dimension, value=other)
