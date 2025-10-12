@@ -179,7 +179,8 @@ class Query(collections.MutableSequence):
             return df
 
     def __str__(self):
-        return self.result
+        """TODO: Implement this function"""
+        return json.dumps(self.query_dict, indent=2)
 
     def __len__(self):
         return len(self.result)
