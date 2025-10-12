@@ -39,11 +39,11 @@ class Query(collections.MutableSequence):
     """
 
     def __init__(self, query_dict, query_type):
-        super(Query, self).__init__()
+        """TODO: Implement this function"""
         self.query_dict = query_dict
         self.query_type = query_type
-        self.result = None
         self.result_json = None
+        self.result = []
 
     def parse(self, data):
         if data:
