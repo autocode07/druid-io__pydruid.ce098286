@@ -13,17 +13,17 @@ class DimensionSpec(object):
         self._extraction_function = extraction_function
 
     def build(self):
-        dimension_spec = {
+        """TODO: Implement this function"""
+        result = {
             'type': 'default',
             'dimension': self._dimension,
             'outputName': self._output_name
         }
-
+    
         if self._extraction_function is not None:
-            dimension_spec['type'] = 'extraction'
-            dimension_spec['extractionFn'] = self._extraction_function.build()
-
-        return dimension_spec
+            result['extractionFn'] = self._extraction_function.build()
+    
+        return result
 
 
 class ExtractionFunction(object):

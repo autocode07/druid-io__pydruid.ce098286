@@ -51,8 +51,8 @@ class Postaggregator:
     @staticmethod
     def build_post_aggregators(postaggs):
         def rename_postagg(new_name, post_aggregator):
-            post_aggregator['name'] = new_name
-            return post_aggregator
+            """TODO: Implement this function"""
+            pass
 
         return [rename_postagg(new_name, postagg.post_aggregator)
                 for (new_name, postagg) in six.iteritems(postaggs)]
