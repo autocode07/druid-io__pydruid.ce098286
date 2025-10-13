@@ -113,13 +113,13 @@ class Query(collections.MutableSequence):
                         for line in result:
                             w.writerow(list(line.values()) + [timestamp])
                     else:  # timeseries
-                        w.writerow(list(result.values()) + [timestamp])
+                        w.writerow([timestamp] + list(result.values()))
             elif self.query_type == "groupBy":
                 for item in self.result:
                     timestamp = item['timestamp']
                     version = item['version']
                     w.writerow(
-                        list(item['event'].values()) + [timestamp] + [version])
+                        [version] + list(item['event'].values()) + [timestamp])
 
         f.close()
 
