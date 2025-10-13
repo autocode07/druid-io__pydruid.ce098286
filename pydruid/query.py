@@ -197,7 +197,7 @@ class Query(collections.MutableSequence):
         return self.result[index]
 
 
-class QueryBuilder(object):
+class QueryBuilder():
     def __init__(self):
         self.last_query = None
 
