@@ -162,12 +162,6 @@ class Query(collections.MutableSequence):
                 nres = [dict(v) for v in nres]
             elif self.query_type == "topN":
                 nres = []
-                for item in self.result:
-                    timestamp = item['timestamp']
-                    results = item['result']
-                    tres = [dict(list(res.items()) + [('timestamp', timestamp)])
-                            for res in results]
-                    nres += tres
             elif self.query_type == "groupBy":
                 nres = [list(v['event'].items()) + [('timestamp', v['timestamp'])]
                         for v in self.result]
