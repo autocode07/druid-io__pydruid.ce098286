@@ -66,10 +66,6 @@ class Having:
     def __invert__(self):
         return Having(type='not', havingSpec=self.having['having'])
 
-    @staticmethod
-    def build_having(having_obj):
-        return having_obj.having['having']
-
 
 class Aggregation:
     def __init__(self, agg):
