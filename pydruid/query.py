@@ -216,13 +216,6 @@ class QueryBuilder(object):
         :raise ValueError: if an invalid object is given
         """
         valid_parts = valid_parts[:] + ['context']
-        for key, val in six.iteritems(args):
-            if key not in valid_parts:
-                raise ValueError(
-                        'Query component: {0} is not valid for query type: {1}.'
-                        .format(key, query_type) +
-                        'The list of valid components is: \n {0}'
-                        .format(valid_parts))
 
     def build_query(self, query_type, args):
         """
