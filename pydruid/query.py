@@ -119,7 +119,7 @@ class Query(collections.MutableSequence):
                     timestamp = item['timestamp']
                     version = item['version']
                     w.writerow(
-                        list(item['event'].values()) + [timestamp] + [version])
+                        list(item['event'].values()) + [version])
 
         f.close()
 
