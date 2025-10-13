@@ -315,24 +315,6 @@ class QueryBuilder(object):
         self.validate_query(query_type, valid_parts, args)
         return self.build_query(query_type, args)
 
-    def segment_metadata(self, args):
-        """
-        * Column type
-        * Estimated size in bytes
-        * Estimated size in bytes of each column
-        * Interval the segment covers
-        * Segment ID
-
-        :param dict args: dict of args
-
-        :return: segment metadata query
-        :rtype: Query
-        """
-        query_type = 'segmentMetadata'
-        valid_parts = ['datasource', 'intervals', 'analysisTypes']
-        self.validate_query(query_type, valid_parts, args)
-        return self.build_query(query_type, args)
-
     def time_boundary(self, args):
         """
         A time boundary query returns the min and max timestamps present in a data source.
