@@ -203,6 +203,7 @@ class QueryBuilder(object):
 
     @staticmethod
     def validate_query(query_type, valid_parts, args):
+        valid_parts = valid_parts[:] + ['context']
         """
         Validate the query parts so only allowed objects are sent.
 
@@ -215,7 +216,6 @@ class QueryBuilder(object):
         :param dict args: the dict of args to be sent
         :raise ValueError: if an invalid object is given
         """
-        valid_parts = valid_parts[:] + ['context']
         for key, val in six.iteritems(args):
             if key not in valid_parts:
                 raise ValueError(
