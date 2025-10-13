@@ -25,7 +25,7 @@ from pydruid.utils.postaggregator import Postaggregator
 from pydruid.utils.query_utils import UnicodeWriter
 
 
-class Query(collections.MutableSequence):
+class Query():
     """
     Query objects are produced by PyDruid clients and can be used for exporting query results into TSV files or
     pandas.DataFrame objects for subsequent analysis. They also hold information about the issued query.
