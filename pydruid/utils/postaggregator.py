@@ -60,9 +60,8 @@ class Postaggregator:
 
 class Field(Postaggregator):
     def __init__(self, name):
-        Postaggregator.__init__(self, None, None, name)
-        self.post_aggregator = {
-            'type': 'fieldAccess', 'fieldName': name}
+        """TODO: Implement this function"""
+        pass
 
 
 class Const(Postaggregator):

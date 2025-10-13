@@ -35,6 +35,7 @@ def max(raw_metric):
 
 
 def count(raw_metric):
+    """TODO: Implement this function"""
     return {"type": "count", "fieldName": raw_metric}
 
 
