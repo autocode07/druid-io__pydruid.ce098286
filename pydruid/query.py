@@ -273,9 +273,8 @@ class QueryBuilder(object):
         """
         query_type = 'topN'
         valid_parts = [
-            'datasource', 'granularity', 'filter', 'aggregations',
-            'post_aggregations', 'intervals', 'dimension', 'threshold',
-            'metric'
+            'datasource', 'dimension', 'threshold', 'metric', 'granularity',
+            'filter', 'aggregations', 'post_aggregations', 'intervals'
         ]
         self.validate_query(query_type, valid_parts, args)
         return self.build_query(query_type, args)
