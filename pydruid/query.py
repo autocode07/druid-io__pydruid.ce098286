@@ -89,19 +89,6 @@ class Query(collections.MutableSequence):
             f = open(dest_path, 'wb')
         w = UnicodeWriter(f)
 
-        if self.query_type == "timeseries":
-            header = list(self.result[0]['result'].keys())
-            header.append('timestamp')
-        elif self.query_type == 'topN':
-            header = list(self.result[0]['result'][0].keys())
-            header.append('timestamp')
-        elif self.query_type == "groupBy":
-            header = list(self.result[0]['event'].keys())
-            header.append('timestamp')
-            header.append('version')
-        else:
-            raise NotImplementedError('TSV export not implemented for query type: {0}'.format(self.query_type))
-
         w.writerow(header)
 
         if self.result:
@@ -114,12 +101,6 @@ class Query(collections.MutableSequence):
                             w.writerow(list(line.values()) + [timestamp])
                     else:  # timeseries
                         w.writerow(list(result.values()) + [timestamp])
-            elif self.query_type == "groupBy":
-                for item in self.result:
-                    timestamp = item['timestamp']
-                    version = item['version']
-                    w.writerow(
-                        list(item['event'].values()) + [timestamp] + [version])
 
         f.close()
 
