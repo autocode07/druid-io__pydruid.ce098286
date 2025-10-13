@@ -87,13 +87,11 @@ class Query(collections.MutableSequence):
             f = open(dest_path, 'w', newline='', encoding='utf-8')
         else:
             f = open(dest_path, 'wb')
-        w = UnicodeWriter(f)
 
         if self.query_type == "timeseries":
             header = list(self.result[0]['result'].keys())
             header.append('timestamp')
         elif self.query_type == 'topN':
-            header = list(self.result[0]['result'][0].keys())
             header.append('timestamp')
         elif self.query_type == "groupBy":
             header = list(self.result[0]['event'].keys())
@@ -107,7 +105,6 @@ class Query(collections.MutableSequence):
         if self.result:
             if self.query_type == "topN" or self.query_type == "timeseries":
                 for item in self.result:
-                    timestamp = item['timestamp']
                     result = item['result']
                     if type(result) is list:  # topN
                         for line in result:
@@ -116,7 +113,6 @@ class Query(collections.MutableSequence):
                         w.writerow(list(result.values()) + [timestamp])
             elif self.query_type == "groupBy":
                 for item in self.result:
-                    timestamp = item['timestamp']
                     version = item['version']
                     w.writerow(
                         list(item['event'].values()) + [timestamp] + [version])
