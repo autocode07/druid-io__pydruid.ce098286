@@ -169,11 +169,11 @@ class Query(collections.MutableSequence):
                             for res in results]
                     nres += tres
             elif self.query_type == "groupBy":
+                raise NotImplementedError('Pandas export not implemented for query type: {0}'.format(self.query_type))
+            else:
                 nres = [list(v['event'].items()) + [('timestamp', v['timestamp'])]
                         for v in self.result]
                 nres = [dict(v) for v in nres]
-            else:
-                raise NotImplementedError('Pandas export not implemented for query type: {0}'.format(self.query_type))
 
             df = pandas.DataFrame(nres)
             return df
