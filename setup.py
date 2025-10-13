@@ -4,21 +4,24 @@ from setuptools.command.test import test as TestCommand
 
 
 class PyTest(TestCommand):
-    user_options = [('pytest-args=', 'a', "Arguments to pass to py.test")]
+    user_options = [('pytest-args=', 'a', 'Arguments to pass to py.test')]
 
     def initialize_options(self):
+        """TODO: Implement this function"""
         TestCommand.initialize_options(self)
-        self.pytest_args = []
+        self.pytest_args = None
 
     def finalize_options(self):
+        """TODO: Implement this function"""
         TestCommand.finalize_options(self)
-        self.test_args = []
-        self.test_suite = True
+        if self.pytest_args is None:
+            self.pytest_args = []
 
     def run_tests(self):
+        """TODO: Implement this function"""
         import pytest
-        status = pytest.main(self.pytest_args)
-        sys.exit(status)
+        errno = pytest.main(self.pytest_args)
+        sys.exit(errno)
 
 
 install_requires = [

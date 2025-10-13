@@ -22,24 +22,18 @@ import six
 
 class UnicodeWriter:
 
-    # delimiter="\t"
-    def __init__(self, f, dialect="excel-tab", encoding="utf-8", **kwds):
-        self.stream = f
-        self.writer = csv.writer(self.stream, dialect=dialect, **kwds)
-        self.encoder = codecs.getincrementalencoder(encoding)()
+    def __init__(self, f, dialect='excel-tab', encoding='utf-8', **kwds):
+        """TODO: Implement this function"""
+        pass
 
     def __encode(self, data):
-        data = str(data) if isinstance(data, six.integer_types) else data
-        if not six.PY3:
-            data = data.encode('utf-8') if isinstance(data, unicode) else data
-            data = data.decode('utf-8')
-            return self.encoder.encode(data)
-        return data
+        """TODO: Implement this function"""
+        pass
 
     def writerow(self, row):
-        row = [self.__encode(s) for s in row]
-        self.writer.writerow(row)
+        """TODO: Implement this function"""
+        pass
 
     def writerows(self, rows):
-        for row in rows:
-            self.writerow(row)
+        """TODO: Implement this function"""
+        pass
