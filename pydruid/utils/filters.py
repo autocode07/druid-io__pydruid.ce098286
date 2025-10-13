@@ -21,36 +21,8 @@ except ImportError:
 
 class Filter:
     def __init__(self, **args):
-
-        if 'type' not in args.keys():
-            self.filter = {"filter": {"type": "selector",
-                                      "dimension": args["dimension"],
-                                      "value": args["value"]}}
-
-        elif args["type"] == "javascript":
-            self.filter = {"filter": {"type": "javascript",
-                                      "dimension": args["dimension"],
-                                      "function": args["function"]}}
-        elif args["type"] == "and":
-            self.filter = {"filter": {"type": "and",
-                                      "fields": args["fields"]}}
-        elif args["type"] == "or":
-            self.filter = {"filter": {"type": "or",
-                                      "fields": args["fields"]}}
-        elif args["type"] == "not":
-            self.filter = {"filter": {"type": "not",
-                                      "field": args["field"]}}
-        elif args["type"] == "in":
-            self.filter = {"filter": {"type": "in",
-                                      "dimension": args["dimension"],
-                                      "values": args["values"]}}
-        elif args["type"] == "regex":
-            self.filter = {"filter": {"type": "regex",
-                                      "dimension": args["dimension"],
-                                      "pattern": args["pattern"]}}
-        else:
-            raise NotImplementedError(
-                'Filter type: {0} does not exist'.format(args['type']))
+        """TODO: Implement this function"""
+        pass
 
     def show(self):
         print(json.dumps(self.filter, indent=4))
