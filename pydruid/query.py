@@ -38,13 +38,6 @@ class Query(collections.MutableSequence):
     :ivar dict query_dict: JSON object representing the query. Initial value: None
     """
 
-    def __init__(self, query_dict, query_type):
-        super(Query, self).__init__()
-        self.query_dict = query_dict
-        self.query_type = query_type
-        self.result = None
-        self.result_json = None
-
     def parse(self, data):
         if data:
             self.result_json = data
@@ -53,6 +46,86 @@ class Query(collections.MutableSequence):
         else:
             raise IOError('{Error parsing result: {0} for {1} query'.format(
                     self.result_json, self.query_type))
+
+    def __len__(self):
+        return len(self.result)
+
+    def __getitem__(self, index):
+        return self.result[index]
+
+    def __setitem__(self, index, value):
+        self.result[index] = value
+
+    def insert(self, index, value):
+        self.result.insert(index, value)
+
+    def __delitem__(self, index):
+        del self.result[index]
+
+    def export_pandas(self):
+        """
+        Export the current query result to a Pandas DataFrame object.
+
+        :return: The DataFrame representing the query result
+        :rtype: DataFrame
+        :raise NotImplementedError:
+
+        Example
+
+        .. code-block:: python
+            :linenos:
+
+                >>> top = client.topn(
+                        datasource='twitterstream',
+                        granularity='all',
+                        intervals='2013-10-04/pt1h',
+                        aggregations={"count": doublesum("count")},
+                        dimension='user_name',
+                        filter = Dimension('user_lang') == 'en',
+                        metric='count',
+                        threshold=2
+                    )
+
+                >>> df = top.export_pandas()
+                >>> print df
+                >>>    count                 timestamp      user_name
+                    0      7  2013-10-04T00:00:00.000Z         user_1
+                    1      6  2013-10-04T00:00:00.000Z         user_2
+        """
+        import pandas
+
+        if self.result:
+            if self.query_type == "timeseries":
+                nres = [list(v['result'].items()) + [('timestamp', v['timestamp'])]
+                        for v in self.result]
+                nres = [dict(v) for v in nres]
+            elif self.query_type == "topN":
+                nres = []
+                for item in self.result:
+                    timestamp = item['timestamp']
+                    results = item['result']
+                    tres = [dict(list(res.items()) + [('timestamp', timestamp)])
+                            for res in results]
+                    nres += tres
+            elif self.query_type == "groupBy":
+                nres = [list(v['event'].items()) + [('timestamp', v['timestamp'])]
+                        for v in self.result]
+                nres = [dict(v) for v in nres]
+            else:
+                raise NotImplementedError('Pandas export not implemented for query type: {0}'.format(self.query_type))
+
+            df = pandas.DataFrame(nres)
+            return df
+
+    def __init__(self, query_dict, query_type):
+        super(Query, self).__init__()
+        self.query_dict = query_dict
+        self.query_type = query_type
+        self.result = None
+        self.result_json = None
+
+    def __str__(self):
+        return self.result
 
     def export_tsv(self, dest_path):
         """
@@ -122,79 +195,6 @@ class Query(collections.MutableSequence):
                         list(item['event'].values()) + [timestamp] + [version])
 
         f.close()
-
-    def export_pandas(self):
-        """
-        Export the current query result to a Pandas DataFrame object.
-
-        :return: The DataFrame representing the query result
-        :rtype: DataFrame
-        :raise NotImplementedError:
-
-        Example
-
-        .. code-block:: python
-            :linenos:
-
-                >>> top = client.topn(
-                        datasource='twitterstream',
-                        granularity='all',
-                        intervals='2013-10-04/pt1h',
-                        aggregations={"count": doublesum("count")},
-                        dimension='user_name',
-                        filter = Dimension('user_lang') == 'en',
-                        metric='count',
-                        threshold=2
-                    )
-
-                >>> df = top.export_pandas()
-                >>> print df
-                >>>    count                 timestamp      user_name
-                    0      7  2013-10-04T00:00:00.000Z         user_1
-                    1      6  2013-10-04T00:00:00.000Z         user_2
-        """
-        import pandas
-
-        if self.result:
-            if self.query_type == "timeseries":
-                nres = [list(v['result'].items()) + [('timestamp', v['timestamp'])]
-                        for v in self.result]
-                nres = [dict(v) for v in nres]
-            elif self.query_type == "topN":
-                nres = []
-                for item in self.result:
-                    timestamp = item['timestamp']
-                    results = item['result']
-                    tres = [dict(list(res.items()) + [('timestamp', timestamp)])
-                            for res in results]
-                    nres += tres
-            elif self.query_type == "groupBy":
-                nres = [list(v['event'].items()) + [('timestamp', v['timestamp'])]
-                        for v in self.result]
-                nres = [dict(v) for v in nres]
-            else:
-                raise NotImplementedError('Pandas export not implemented for query type: {0}'.format(self.query_type))
-
-            df = pandas.DataFrame(nres)
-            return df
-
-    def __str__(self):
-        return self.result
-
-    def __len__(self):
-        return len(self.result)
-
-    def __delitem__(self, index):
-        del self.result[index]
-
-    def insert(self, index, value):
-        self.result.insert(index, value)
-
-    def __setitem__(self, index, value):
-        self.result[index] = value
-
-    def __getitem__(self, index):
-        return self.result[index]
 
 
 class QueryBuilder(object):
